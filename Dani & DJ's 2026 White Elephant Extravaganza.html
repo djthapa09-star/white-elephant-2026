@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dani &amp; DJ's 2026 White Elephant Extravaganza</title>
+  <style>
+    /* Festive Color Tokens & Reset */
+    :root {
+      --bg: #fdfaf5;
+      --surface: #ffffff;
+      --surface-alt: #f4f7f5;
+      --text: #18221e;
+      --muted: #52615b;
+      --green: #146c43;
+      --green-dark: #0b462b;
+      --green-light: #e6f4ed;
+      --green-border: #a3cfbb;
+      --red: #b91c1c;
+      --red-dark: #881313;
+      --red-light: #fef2f2;
+      --red-border: #fecaca;
+      --gold: #d97706;
+      --gold-light: #fffbeb;
+      --gold-border: #fde68a;
+      --border: #dce3df;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(15, 45, 30, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0b462b 0%, #146c43 48%, #991b1b 100%);
+      color: #ffffff;
+      padding: 34px 0 30px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fde68a;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #ecfdf5;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Sticky Navigation Tabs */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.1s ease;
+    }
+
+    .tab-btn:hover {
+      background: #e8efec;
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--green-dark);
+      color: #ffffff;
+      border-color: var(--green-dark);
+      box-shadow: 0 3px 10px rgba(11, 70, 43, 0.25);
+    }
+
+    /* Main Content & Panels */
+    main.container {
+      padding-top: 24px;
+      padding-bottom: 56px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 0.85rem; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    /* Tier Cards */
+    .tier-green {
+      border-top: 6px solid var(--green);
+      background: linear-gradient(180deg, #f3fbf7 0%, #ffffff 35%);
+    }
+
+    .tier-red {
+      border-top: 6px solid var(--red);
+      background: linear-gradient(180deg, #fef5f5 0%, #ffffff 35%);
+    }
+
+    .tier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-green { background: var(--green-light); color: var(--green-dark); border: 1px solid var(--green-border); }
+    .pill-red { background: var(--red-light); color: var(--red-dark); border: 1px solid var(--red-border); }
+    .pill-gold { background: var(--gold-light); color: #92400e; border: 1px solid var(--gold-border); }
+
+    .price-tag { font-weight: 800; font-size: 1.08rem; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-green:hover:not(:disabled) { background: var(--green-dark); }
+    .btn-red { background: var(--red); color: #ffffff; }
+    .btn-red:hover:not(:disabled) { background: var(--red-dark); }
+    .btn-gold { background: var(--gold); color: #ffffff; }
+    .btn-gold:hover:not(:disabled) { background: #b45309; }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: #e4ece8; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+
+    /* YouTube Lazy-Load Card */
+    .video-guide-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+      border: 2px solid var(--gold-border);
+    }
+
+    .video-thumb-preview {
+      background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 260px;
+      flex: 1 1 280px;
+      border: 2px solid #3f3f46;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .yt-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
+    .video-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+    .lazy-iframe-wrap {
+      width: 100%;
+      margin-top: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000000;
+    }
+
+    .lazy-iframe-wrap iframe { display: block; width: 100%; height: 360px; border: 0; }
+
+    /* House Rules Boxes */
+    .house-rule-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--green);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .house-rule-item.rule-red { border-left-color: var(--red); }
+    .house-rule-item.rule-gold { border-left-color: var(--gold); }
+
+    /* 4-Player Animated Walkthrough Stage */
+    .demo-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .progress-track {
+      height: 10px;
+      background: #e5ece8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--gold), var(--red));
+      transition: width 0.35s ease;
+    }
+
+    .narration-banner {
+      background: var(--gold-light);
+      border: 2px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+    }
+
+    .step-chip {
+      display: inline-block;
+      background: var(--gold);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+      text-transform: uppercase;
+    }
+
+    .center-circle-box {
+      background: radial-gradient(circle, #e6f4ed 0%, #f4f7f5 100%);
+      border: 2px dashed var(--green-border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .center-gifts-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+      min-height: 44px;
+    }
+
+    .wrapped-token {
+      background: var(--green);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 3px 8px rgba(20, 108, 67, 0.25);
+    }
+
+    .wrapped-token.red-token {
+      background: var(--red);
+      box-shadow: 0 3px 8px rgba(185, 28, 28, 0.25);
+    }
+
+    /* 4 Players Grid + Floating Explanation Bubbles */
+    .players-4-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 16px;
+      padding-top: 10px;
+    }
+
+    .player-card {
+      position: relative;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .player-card.active-turn {
+      border-color: var(--gold);
+      background: #fffdf5;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(217, 119, 6, 0.16);
+    }
+
+    .player-card.stolen-flash {
+      border-color: var(--red);
+      background: #fff8f8;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 8px 11px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 7px 7px 0;
+      border-style: solid;
+      border-color: #1e293b transparent transparent;
+    }
+
+    .speech-bubble.bubble-green { background: var(--green-dark); }
+    .speech-bubble.bubble-green::after { border-color: var(--green-dark) transparent transparent; }
+    .speech-bubble.bubble-red { background: var(--red-dark); }
+    .speech-bubble.bubble-red::after { border-color: var(--red-dark) transparent transparent; }
+    .speech-bubble.bubble-gold { background: #b45309; }
+    .speech-bubble.bubble-gold::after { border-color: #b45309 transparent transparent; }
+
+    .player-avatar { font-size: 2rem; margin-bottom: 2px; }
+    .player-title { font-weight: 800; font-size: 0.98rem; margin-bottom: 8px; }
+
+    .held-gift-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .held-gift-box.is-wrapped {
+      background: var(--green-light);
+      border-color: var(--green-border);
+      color: var(--green-dark);
+    }
+
+    .held-gift-box.is-frozen {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: #334155;
+    }
+
+    .flex-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    /* Shared Gift List */
+    .gift-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--green);
+      border-color: var(--green);
+    }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .gift-item-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gift-item-card.claimed { opacity: 0.72; background: #f8fafc; }
+    .gift-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+    /* Checklist */
+    .checklist-stack { display: grid; gap: 10px; margin-top: 14px; }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--green);
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Festive Header -->
+  <header class="hero">
+    <div class="container">
+      <div class="badge-pill">🎄 Thapa Family 2026 Holiday Edition • $35 Total Budget</div>
+      <h1>Dani &amp; DJ's 2026 White Elephant Extravaganza</h1>
+      <p>Two separate wrapped gifts per person ($25 Green + $10 Red), 4 Total Steals / Round (2 Max / Person), 2-Steal Gift Freeze, and a shared gift wish list.</p>
+      <div style="margin-top: 14px;">
+        <button id="downloadHtmlBtn" type="button" class="btn btn-gold btn-sm">⬇️ Download index.html</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-bar" role="tablist">
+    <div class="container tab-row">
+      <button class="tab-btn active" data-tab="rules">📋 Rules &amp; Full 2-Round Demo</button>
+      <button class="tab-btn" data-tab="wishlist">🎁 Shared Gift List</button>
+      <button class="tab-btn" data-tab="checklist">✅ Host Checklist</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: RULES, YOUTUBE GUIDE & 4-PLAYER ANIMATED DEMO      -->
+    <!-- ========================================================= -->
+    <section id="panel-rules" class="tab-panel active">
+
+      <!-- Two-Gift Budget Breakdown -->
+      <div class="grid-2">
+        <div class="card tier-green">
+          <div class="tier-header">
+            <span class="pill pill-green">🟢 ROUND 1: THE BIG ONE</span>
+            <span class="price-tag" style="color: var(--green-dark);">Up to $25</span>
+          </div>
+          <h3>Wrap in GREEN Paper</h3>
+          <p class="muted">Crowd-pleasing, higher-value items worth stealing—insulated tumblers, cozy throws, board games, or mini gadgets.</p>
+        </div>
+
+        <div class="card tier-red">
+          <div class="tier-header">
+            <span class="pill pill-red">🔴 ROUND 2: THE WILDCARD</span>
+            <span class="price-tag" style="color: var(--red-dark);">Up to $10</span>
+          </div>
+          <h3>Wrap in RED Paper</h3>
+          <p class="muted">Fun, quirky, or practical bonus gifts—card games, gourmet hot sauce, novelty mugs, or treats for a fast second round!</p>
+        </div>
+      </div>
+
+      <!-- YouTube Video Tutorial Card (Lazy-Loaded on Click) -->
+      <div class="card video-guide-box">
+        <div style="flex: 1 1 320px;">
+          <span class="pill pill-gold" style="margin-bottom: 8px;">⚡ House Rule Update: Gifts Freeze After 2 STEALS (Instead of 3)</span>
+          <h2>📺 Official Video Tutorial: Step-by-Step Rules</h2>
+          <p class="muted">New to White Elephant? Watch the quick step-by-step video guide on steals, immediate re-turns, and freezes—customized for our <strong>2-steal freeze limit</strong>.</p>
+          <div class="video-actions-row" style="margin-top: 12px;">
+            <a href="https://www.youtube.com/watch?v=y3i26DOCcIw" target="_blank" rel="noopener noreferrer" class="btn btn-red">
+              ▶ Watch Tutorial on YouTube ↗
+            </a>
+            <button id="loadYtEmbedBtn" class="btn btn-secondary">
+              📺 Load Video Player Here
+            </button>
+          </div>
+        </div>
+
+        <div class="video-thumb-preview">
+          <div class="yt-badge">▶ YouTube Guide</div>
+          <div>
+            <strong style="font-size: 1rem; display: block; margin-bottom: 4px;">How to Play White Elephant: Rules, Steals &amp; Freezes</strong>
+            <span style="font-size: 0.82rem; color: #d4d4d8;">Includes circle setup, opening vs. stealing, sticky-note steal tallies, and Player #1's final move.</span>
+          </div>
+        </div>
+
+        <div id="ytEmbedContainer" class="lazy-iframe-wrap hidden"></div>
+      </div>
+
+      <!-- House Rules -->
+      <div class="card">
+        <h2>🛑 House Rules: 4 Total Steals Per Round (2 Per Person) &amp; 2-Steal Gift Freeze</h2>
+        <p class="muted">How each round works once everyone sits in a circle and draws a numbered slip from the bowl:</p>
+        <div class="grid-3">
+          <div class="house-rule-item">
+            <h3>1. No Immediate Steal-Backs</h3>
+            <p class="small muted">If someone steals your gift, you go right away—you may open a new wrapped gift from the center or steal from someone else, <strong>but you cannot immediately steal back</strong> the gift just taken from you.</p>
+          </div>
+          <div class="house-rule-item rule-red">
+            <h3>2. 4 Total Steals Per Round (2 Per Person) 🔒</h3>
+            <p class="small muted"><strong>Per Round:</strong> Up to <strong>4 total steals</strong> across the group per round.<br><strong>Per Person:</strong> Each player gets up to <strong>2 steals per round</strong> (resets to 0/2 in Round 2!).<br><strong>Per Gift:</strong> A gift freezes 🔒 after its <strong>2nd steal</strong>.</p>
+          </div>
+          <div class="house-rule-item rule-gold">
+            <h3>3. Player #1's Final Move</h3>
+            <p class="small muted">Because Player #1 had nobody to steal from at the start, after the very last wrapped gift is opened, Player #1 gets <strong>one final turn</strong> to keep their gift or swap for any unfrozen gift.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full 2-Round Animated Walkthrough -->
+      <div class="card">
+        <div class="demo-header">
+          <div>
+            <h2>🎬 Full 2-Round Walkthrough (Green $25 + Red $10)</h2>
+            <p class="muted">Slowed to <strong>8.5s per step</strong>. Up to <strong>4 total steals per round</strong> (max <strong>2 steals per person, per round</strong>), and each gift freezes at <strong>2/2 steals 🔒</strong>.</p>
+          </div>
+          <div class="demo-controls">
+            <button id="jumpR1Btn" class="btn btn-green btn-sm">🟢 Round 1 ($25)</button>
+            <button id="jumpR2Btn" class="btn btn-red btn-sm">🔴 Round 2 ($10)</button>
+            <button id="jumpToExamplesBtn" class="btn btn-secondary btn-sm">🎁 View Example Gifts</button>
+            <button id="demoPrevBtn" class="btn btn-secondary btn-sm" disabled>← Prev</button>
+            <button id="demoAutoBtn" class="btn btn-green btn-sm">▶ Auto-Play (8.5s)</button>
+            <button id="demoNextBtn" class="btn btn-gold btn-sm">Next →</button>
+            <button id="demoResetBtn" class="btn btn-secondary btn-sm">Reset</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="demoProgressBar" class="progress-fill" style="width: 10%;"></div>
+        </div>
+
+        <div class="narration-banner" id="demoNarrationBox"></div>
+
+        <!-- Center Pile -->
+        <div class="center-circle-box" id="demoCenterContainer">
+          <div id="demoCenterTitle" style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: var(--green-dark); letter-spacing: 0.04em;">
+            🎄 Round 1 Center Pile (Green $25 Mystery Gifts)
+          </div>
+          <div id="demoCenterPile" class="center-gifts-row"></div>
+        </div>
+
+        <!-- 4 Players Row -->
+        <div id="demoPlayersGrid" class="players-4-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: SHARED GIFT LIST                                   -->
+    <!-- ========================================================= -->
+    <section id="panel-wishlist" class="tab-panel">
+      <div class="card">
+        <h2>➕ Add a Gift Idea (Amazon, Target, Walmart &amp; More)</h2>
+        <p class="muted">Find an item on Amazon, Target, Walmart, or any other store and paste the link below so others know what you'd love to win.</p>
+        <form id="addGiftForm" class="gift-form-grid">
+          <input type="text" id="giftNameInput" placeholder="Gift Name (e.g., Stanley 40oz Tumbler)" required />
+          <input type="text" id="giftUrlInput" placeholder="Paste link (Amazon, Target, Walmart, or any site)" required />
+          <select id="giftTierSelect">
+            <option value="green">🟢 $25 Max (Green Paper)</option>
+            <option value="red">🔴 $10 Max (Red Paper)</option>
+          </select>
+          <input type="text" id="giftAuthorInput" placeholder="Added by (Optional / Anonymous)" />
+          <button type="submit" class="btn btn-green">+ Add to List</button>
+        </form>
+        <div class="flex-between" style="margin-top: 8px; margin-bottom: 0;">
+          <p class="small muted">💡 <strong>Tip:</strong> Click <strong>"Edit Link"</strong> on any card to update its URL, or <strong>"Claim Gift"</strong> once purchased.</p>
+          <button type="button" id="shareListBtn" class="btn btn-gold btn-sm">📤 Copy Shareable List Link</button>
+        </div>
+        <div id="shareListStatus" class="small" style="margin-top: 6px; font-weight: 700; color: var(--green-dark);"></div>
+        <div id="syncModeBanner" class="small" style="margin-top: 4px; font-weight: 600; color: #92400e;"></div>
+      </div>
+
+      <div class="filter-pills">
+        <button class="filter-pill active" data-filter="all">All Gifts</button>
+        <button class="filter-pill" data-filter="green">🟢 $25 Green Tier</button>
+        <button class="filter-pill" data-filter="red">🔴 $10 Red Tier</button>
+        <button class="filter-pill" data-filter="available">✅ Available Only</button>
+      </div>
+
+      <div id="giftsGrid" class="gifts-grid"></div>
+
+      <!-- Inline Edit Link Modal -->
+      <div id="editLinkModal" class="hidden" style="position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px;">
+        <div class="card" style="max-width: 440px; width: 100%; margin-bottom: 0;">
+          <h3 style="margin-bottom: 6px;">✏️ Update Gift Link</h3>
+          <p id="editLinkGiftName" class="small muted" style="margin-bottom: 12px;"></p>
+          <input type="text" id="editLinkInput" placeholder="https://..." style="margin-bottom: 14px;" />
+          <div style="display: flex; justify-content: flex-end; gap: 8px;">
+            <button type="button" id="cancelEditLinkBtn" class="btn btn-secondary btn-sm">Cancel</button>
+            <button type="button" id="saveEditLinkBtn" class="btn btn-green btn-sm">Save Link</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Host-Only Password Reset Section -->
+      <div class="card" style="margin-top: 22px; background: var(--surface-alt); border-style: dashed;">
+        <div class="flex-between">
+          <div>
+            <h3>🔒 Host-Only List Reset</h3>
+            <p class="small muted">Enter the host password to unlock reset controls (only you can reset this list).</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <input type="password" id="hostResetPassword" placeholder="Host password" style="width: 170px; padding: 7px 10px; font-size: 0.85rem;" />
+            <button id="unlockResetBtn" class="btn btn-secondary btn-sm">Unlock</button>
+          </div>
+        </div>
+        <div id="hostResetMsg" class="small" style="margin-top: 8px; font-weight: 700;"></div>
+        <div id="hostResetControls" class="hidden" style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <button id="resetSamplesBtn" class="btn btn-gold btn-sm">↺ Restore Sample Gifts</button>
+          <button id="clearAllGiftsBtn" class="btn btn-red btn-sm">🗑️ Clear All Gifts</button>
+          <button id="lockResetBtn" class="btn btn-secondary btn-sm">Lock</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: HOST CHECKLIST                                     -->
+    <!-- ========================================================= -->
+    <section id="panel-checklist" class="tab-panel">
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <h2>✅ Game-Day Host Checklist</h2>
+            <p class="muted">Check off each prep item as you get ready for party night.</p>
+          </div>
+          <span id="checklistProgressPill" class="pill pill-green">0 / 5 Ready</span>
+        </div>
+
+        <div class="checklist-stack">
+          <label class="check-label">
+            <input type="checkbox" class="host-cb" />
+            <span><strong>Separate Gift Piles:</strong> Group wrapped gifts into a 🟢 <strong>Green ($25)</strong> pile and a 🔴 <strong>Red ($10)</strong> pile with no "To/From" tags.</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" class="host-cb" />
+            <span><strong>Numbered Turn Slips:</strong> Place slips #1 through total players in a bowl for Round 1 (and reuse/redraw for Round 2).</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" class="host-cb" />
+            <span><strong>Steal Tracker Board:</strong> Track <strong>4 total steals per round</strong> and <strong>max 2 steals per person</strong> on a notepad or whiteboard.</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" class="host-cb" />
+            <span><strong>Sticky Notes for Freezes:</strong> Have a pen and sticky notes ready to mark any gift stolen twice as <strong>FROZEN 🔒 (2/2)</strong>.</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" class="host-cb" />
+            <span><strong>Group Photo Spot:</strong> Clear a festive corner to snap the Thapa Family 2026 White Elephant haul photo after Round 2!</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Dani &amp; DJ's 2026 White Elephant Extravaganza • Thapa Family 2026 Holiday Edition • 4 Total Steals / Round (2 Max / Person)
+  </footer>
+
+  <script>
+    // =========================================================
+    // 1. TAB NAVIGATION
+    // =========================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'panel-' + tabId);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================
+    // 2. LAZY-LOAD YOUTUBE TUTORIAL
+    // =========================================================
+    document.getElementById('loadYtEmbedBtn').addEventListener('click', () => {
+      const container = document.getElementById('ytEmbedContainer');
+      container.classList.remove('hidden');
+      container.innerHTML = `<iframe src="https://www.youtube.com/embed/y3i26DOCcIw" title="White Elephant Rules Tutorial" allowfullscreen></iframe>`;
+    });
+
+    // =========================================================
+    // 3. 4-PLAYER ANIMATED 2-ROUND WALKTHROUGH
+    // =========================================================
+    const demoSteps = [
+      {
+        chip: 'Round 1 • Step 1 / 10',
+        title: 'Everyone Starts With 1 Wrapped Green Gift',
+        desc: 'Each player brings their wrapped Green ($25) gift to the circle, places it into the center pile, and draws turn numbers (#1–#4).',
+        centerTitle: '🎄 Round 1 Center Pile (Green $25 Mystery Gifts)',
+        center: ['Green #1', 'Green #2', 'Green #3', 'Green #4'],
+        isRed: false,
+        players: [
+          { name: '#1 Dani', avatar: '👩', gift: 'Waiting...', status: 'normal', bubble: 'My turn is first!', bColor: 'bubble-green', active: true },
+          { name: '#2 DJ', avatar: '👨', gift: 'Waiting...', status: 'normal', bubble: 'I drew #2!', bColor: '' },
+          { name: '#3 Maya', avatar: '👧', gift: 'Waiting...', status: 'normal', bubble: 'I drew #3!', bColor: '' },
+          { name: '#4 Sam', avatar: '🧑', gift: 'Waiting...', status: 'normal', bubble: 'I drew #4!', bColor: '' }
+        ]
+      },
+      {
+        chip: 'Round 1 • Step 2 / 10',
+        title: 'Dani (#1) Opens Green #1 — Stanley Tumbler',
+        desc: 'Player #1 must pick and unwrap a gift from the center pile so everyone can see what it is.',
+        centerTitle: '🎄 Round 1 Center Pile (3 Left)',
+        center: ['Green #2', 'Green #3', 'Green #4'],
+        isRed: false,
+        players: [
+          { name: '#1 Dani', avatar: '👩', gift: '🥤 Stanley Tumbler ($25)', status: 'wrapped', bubble: 'Ooh nice! Stanley!', bColor: 'bubble-green', active: true },
+          { name: '#2 DJ', avatar: '👨', gift: 'Waiting...', status: 'normal', bubble: 'I might steal that...', bColor: '' },
+          { name: '#3 Maya', avatar: '👧', gift: 'Waiting...', status: 'normal', bubble: 'Cool gift!', bColor: '' },
+          { name: '#4 Sam', avatar: '🧑', gift: 'Waiting...', status: 'normal', bubble: 'Waiting my turn.', bColor: '' }
+        ]
+      },
+      {
+        chip: 'Round 1 • Step 3 / 10',
+        title: 'DJ (#2) Steals the Stanley! (Steal 1 of 4)',
+        desc: 'DJ uses his 1st steal of Round 1 (1/2 personal, 1/4 round). The Stanley now has 1/2 steals.',
+        centerTitle: '🎄 Round 1 Center Pile (3 Left)',
+        center: ['Green #2', 'Green #3', 'Green #4'],
+        isRed: false,
+        players: [
+          { name: '#1 Dani', avatar: '👩', gift: 'Stolen! Go again', status: 'normal', bubble: "Can't steal back immediately!", bColor: 'bubble-red', stolen: true },
+          { name: '#2 DJ', avatar: '👨', gift: '🥤 Stanley (1/2 steals)', status: 'wrapped', bubble: 'Mine! (1/4 round steals)', bColor: 'bubble-gold', active: true },
+          { name: '#3 Maya', avatar: '👧', gift: 'Waiting...', status: 'normal', bubble: 'Whoa, first steal!', bColor: '' },
+          { name: '#4 Sam', avatar: '🧑', gift: 'Waiting...', status: 'normal', bubble: 'This is fun!', bColor: '' }
+        ]
+      },
+      {
+        chip: 'Round 1 • Step 4 / 10',
+        title: 'Dani (#1) Opens a New Gift — LEGO Botanicals',
+        desc: 'After being stolen from, Dani unwraps a fresh Green ($25) gift from the center pile.',
+        centerTitle: '🎄 Round 1 Center Pile (2 Left)',
+        center: ['Green #3', 'Green #4'],
+        isRed: false,
+        players: [
+          { name: '#1 Dani', avatar: '👩', gift: '🌱 LEGO Botanicals ($25)', status: 'wrapped', bubble: 'Love this LEGO set!', bColor: 'bubble-green', active: true },
+          { name: '#2 DJ', avatar: '👨', gift: '🥤 Stanley (1/2 steals)', status: 'wrapped', bubble: 'Holding steady!', bColor: '' },
+          { name: '#3 Maya', avatar: '👧', gift: 'Waiting...', status: 'normal', bubble: 'Next is my turn!', bColor: '' },
+          { name: '#4 Sam', avatar: '🧑', gift: 'Waiting...', status: 'normal', bubble: '2 gifts left.', bColor: '' }
+        ]
+      },
+      {
+        chip: 'Round 1 • Step 5 / 10',
+        title: 'Maya (#3) Steals Stanley — FROZEN 🔒 (2/2)!',
+        desc: 'Steal 2 of 4! Since the Stanley has now been stolen twice (2/2), it is FROZEN 🔒 with Maya for the rest of Round 1.',
+        centerTitle: '🎄 Round 1 Center Pile (2 Left)',
+        center: ['Green #3', 'Green #4'],
+        isRed: false,
+        players: [
+          { name: '#1 Dani', avatar: '👩', gift: '🌱 LEGO Botanicals ($25)', status: 'wrapped', bubble: 'Safe for now!', bColor: '' },
+          { name: '#2 DJ', avatar: '👨', gift: 'Stolen! Go again', status: 'normal', bubble: 'Picking a new gift...', bColor: 'bubble-red', stolen: true },
+          { name: '#3 Maya', avatar: '👧', gift: '🔒🥤 Stanley (2/2 FROZEN)', status: 'frozen', bubble: 'Frozen with me! 🔒', bColor: 'bubble-gold', active: true },
+          { name: '#4 Sam', avatar: '🧑', gift: 'Waiting...', status: 'normal', bubble: 'Stanley is locked!', bColor: '' }
+        ]
+      },
+      {
+        chip: 'Round 1 • Step 6 / 10',
+        title: 'Round 1 Complete! Everyone Keeps a $25 Gift',
+        desc: 'DJ and Sam unwrap the last two Green gifts. Round 1 ends with 4/4 max steals respected!',
+        centerTitle: '✅ Round 1 Complete — All Green Gifts Opened!',
+        center: [],
+        isRed: false,
+        players: [
+          { name: '#1 Dani', avatar: '👩', gift: '🌱 LEGO Botanicals ($25)', status: 'wrapped', bubble: 'Ready for Round 2!', bColor: 'bubble-green' },
+          { name: '#2 DJ', avatar: '👨', gift: '🛋️ Cozy Throw Blanket', status: 'wrapped', bubble: 'So soft!', bColor: 'bubble-green' },
+          { name: '#3 Maya', avatar: '👧', gift: '🔒🥤 Stanley (2/2 FROZEN)', status: 'frozen', bubble: 'Scored the Stanley!', bColor: 'bubble-gold' },
+          { name: '#4 Sam', avatar: '🧑', gift: '📍 Tile Mate Finder', status: 'wrapped', bubble: 'Super useful!', bColor: 'bubble-green' }
+        ]
+      },
+      {
+        chip: 'Round 2 • Step 7 / 10',
+        title: 'Round 2 Begins! Red ($10) Wildcard Gifts',
+        desc: 'All steal counters reset to 0/4 total and 0/2 per person! Place Red ($10) wrapped gifts in the center.',
+        centerTitle: '🔴 Round 2 Center Pile (Red $10 Wildcard Gifts)',
+        center: ['Red #1', 'Red #2', 'Red #3', 'Red #4'],
+        isRed: true,
+        players: [
+          { name: '#1 Dani', avatar: '👩', gift: 'Ready for Round 2', status: 'normal', bubble: 'Steals reset to 0/2!', bColor: 'bubble-red', active: true },
+          { name: '#2 DJ', avatar: '👨', gift: 'Ready for Round 2', status: 'normal', bubble: 'Bring on the Red gifts!', bColor: '' },
+          { name: '#3 Maya', avatar: '👧', gift: 'Ready for Round 2', status: 'normal', bubble: '0/4 round steals!', bColor: '' },
+          { name: '#4 Sam', avatar: '🧑', gift: 'Ready for Round 2', status: 'normal', bubble: 'Let’s go!', bColor: '' }
+        ]
+      },
+      {
+        chip: 'Round 2 • Step 8 / 10',
+        title: 'Dani (#1) Opens Ghirardelli Chocolates ($10)',
+        desc: 'A tasty stocking stuffer starts Round 2! Everyone has their eye on the chocolates.',
+        centerTitle: '🔴 Round 2 Center Pile (3 Left)',
+        center: ['Red #2', 'Red #3', 'Red #4'],
+        isRed: true,
+        players: [
+          { name: '#1 Dani', avatar: '👩', gift: '🍫 Ghirardelli Squares', status: 'wrapped', bubble: 'Yum!!', bColor: 'bubble-red', active: true },
+          { name: '#2 DJ', avatar: '👨', gift: 'Waiting...', status: 'normal', bubble: 'I want those...', bColor: '' },
+          { name: '#3 Maya', avatar: '👧', gift: 'Waiting...', status: 'normal', bubble: 'Sweet!', bColor: '' },
+          { name: '#4 Sam', avatar: '🧑', gift: 'Waiting...', status: 'normal', bubble: 'Waiting.', bColor: '' }
+        ]
+      },
+      {
+        chip: 'Round 2 • Step 9 / 10',
+        title: 'DJ (#2) Steals the Chocolates! (Steal 1 of 4)',
+        desc: 'DJ grabs the Ghirardelli Squares. Dani opens Fuzzy Holiday Socks, and the rest unwrap Red gifts.',
+        centerTitle: '🔴 Round 2 Center Pile (1 Left)',
+        center: ['Red #4'],
+        isRed: true,
+        players: [
+          { name: '#1 Dani', avatar: '👩', gift: '🧦 Fuzzy Holiday Socks', status: 'wrapped', bubble: 'Cozy socks!', bColor: 'bubble-red' },
+          { name: '#2 DJ', avatar: '👨', gift: '🍫 Ghirardelli (1/2)', status: 'wrapped', bubble: 'Steal 1 of 4!', bColor: 'bubble-gold', active: true },
+          { name: '#3 Maya', avatar: '👧', gift: "💄 Burt's Bees Set", status: 'wrapped', bubble: 'Love lip balm!', bColor: 'bubble-red' },
+          { name: '#4 Sam', avatar: '🧑', gift: 'Waiting...', status: 'normal', bubble: 'Opening last gift!', bColor: '' }
+        ]
+      },
+      {
+        chip: 'Finale • Step 10 / 10',
+        title: 'Game Complete! Snap a Group Haul Photo 📸',
+        desc: 'Everyone leaves with 1 Green ($25) gift and 1 Red ($10) gift. Happy Holidays from Dani & DJ!',
+        centerTitle: '🎉 Thapa Family 2026 White Elephant Complete!',
+        center: [],
+        isRed: false,
+        players: [
+          { name: '#1 Dani', avatar: '👩', gift: '🧦 Fuzzy Socks + 🌱 LEGO', status: 'wrapped', bubble: 'Best haul!', bColor: 'bubble-green' },
+          { name: '#2 DJ', avatar: '👨', gift: '🍫 Chocolates + 🛋️ Throw', status: 'wrapped', bubble: 'So cozy!', bColor: 'bubble-green' },
+          { name: '#3 Maya', avatar: '👧', gift: "💄 Burt's Bees + 🔒🥤 Stanley", status: 'frozen', bubble: 'Winner!', bColor: 'bubble-gold' },
+          { name: '#4 Sam', avatar: '🧑', gift: '🃏 Card Game + 📍 Tile', status: 'wrapped', bubble: 'See you next year!', bColor: 'bubble-green' }
+        ]
+      }
+    ];
+
+    let currentDemoStep = 0;
+    let demoAutoTimer = null;
+
+    function renderDemoStep() {
+      const s = demoSteps[currentDemoStep];
+      const pct = ((currentDemoStep + 1) / demoSteps.length) * 100;
+      document.getElementById('demoProgressBar').style.width = pct + '%';
+      document.getElementById('demoNarrationBox').innerHTML = `<span class="step-chip">${s.chip}</span><strong>${s.title}:</strong> ${s.desc}`;
+      document.getElementById('demoCenterTitle').textContent = s.centerTitle;
+      document.getElementById('demoCenterTitle').style.color = s.isRed ? 'var(--red-dark)' : 'var(--green-dark)';
+
+      const centerPile = document.getElementById('demoCenterPile');
+      centerPile.innerHTML = s.center.length
+        ? s.center.map(g => `<span class="wrapped-token ${s.isRed ? 'red-token' : ''}">🎁 ${g}</span>`).join('')
+        : `<span class="small muted">All gifts opened for this round!</span>`;
+
+      const grid = document.getElementById('demoPlayersGrid');
+      grid.innerHTML = s.players.map(p => `
+        <div class="player-card ${p.active ? 'active-turn' : ''} ${p.stolen ? 'stolen-flash' : ''}">
+          <div class="speech-bubble ${p.bColor || ''}">${p.bubble}</div>
+          <div class="player-avatar">${p.avatar}</div>
+          <div class="player-title">${p.name}</div>
+          <div class="held-gift-box ${p.status === 'wrapped' ? 'is-wrapped' : p.status === 'frozen' ? 'is-frozen' : ''}">
+            ${p.gift}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('demoPrevBtn').disabled = currentDemoStep === 0;
+      document.getElementById('demoNextBtn').disabled = currentDemoStep === demoSteps.length - 1;
+    }
+
+    document.getElementById('demoPrevBtn').addEventListener('click', () => {
+      if (currentDemoStep > 0) { currentDemoStep--; renderDemoStep(); }
+    });
+    document.getElementById('demoNextBtn').addEventListener('click', () => {
+      if (currentDemoStep < demoSteps.length - 1) { currentDemoStep++; renderDemoStep(); }
+    });
+    document.getElementById('demoResetBtn').addEventListener('click', () => {
+      currentDemoStep = 0; renderDemoStep();
+    });
+    document.getElementById('jumpR1Btn').addEventListener('click', () => {
+      currentDemoStep = 0; renderDemoStep();
+    });
+    document.getElementById('jumpR2Btn').addEventListener('click', () => {
+      currentDemoStep = 6; renderDemoStep();
+    });
+    document.getElementById('jumpToExamplesBtn').addEventListener('click', () => {
+      switchTab('wishlist');
+    });
+
+    const demoAutoBtn = document.getElementById('demoAutoBtn');
+    demoAutoBtn.addEventListener('click', () => {
+      if (demoAutoTimer) {
+        clearInterval(demoAutoTimer);
+        demoAutoTimer = null;
+        demoAutoBtn.textContent = '▶ Auto-Play (8.5s)';
+        return;
+      }
+      demoAutoBtn.textContent = '⏸ Pause';
+      demoAutoTimer = setInterval(() => {
+        if (currentDemoStep < demoSteps.length - 1) {
+          currentDemoStep++;
+        } else {
+          currentDemoStep = 0;
+        }
+        renderDemoStep();
+      }, 8500);
+    });
+
+    // =========================================================
+    // 4. SHARED GIFT LIST (localStorage + Shareable URL Hash)
+    // =========================================================
+    const defaultGiftList = [
+      { id: '1', name: 'Stanley 40oz Quencher Tumbler', url: 'https://www.amazon.com/s?k=Stanley+40oz+Tumbler', tier: 'green', author: 'Sample', claimed: false },
+      { id: '2', name: 'LEGO Botanicals Tiny Plants', url: 'https://www.amazon.com/s?k=LEGO+Botanicals+Tiny+Plants', tier: 'green', author: 'Sample', claimed: false },
+      { id: '3', name: 'Cozy Sherpa Throw Blanket', url: 'https://www.amazon.com/s?k=Sherpa+Throw+Blanket', tier: 'green', author: 'Sample', claimed: false },
+      { id: '4', name: 'Ghirardelli Holiday Chocolate Squares', url: 'https://www.amazon.com/s?k=Ghirardelli+Holiday+Chocolate', tier: 'red', author: 'Sample', claimed: false },
+      { id: '5', name: 'Fuzzy Holiday Crew Socks', url: 'https://www.amazon.com/s?k=Fuzzy+Holiday+Socks', tier: 'red', author: 'Sample', claimed: false }
+    ];
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeUrl(raw) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    const STORAGE_KEY = 'dani_dj_2026_white_elephant_gifts';
+
+    function loadGiftsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function loadGiftsFromHash() {
+      try {
+        const hash = window.location.hash || '';
+        if (!hash.startsWith('#gifts=')) return null;
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(hash.slice(7)))));
+        return Array.isArray(decoded) ? decoded : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function encodeGiftsToHash(items) {
+      try {
+        return '#gifts=' + btoa(unescape(encodeURIComponent(JSON.stringify(items))));
+      } catch (err) {
+        return '';
+      }
+    }
+
+    let giftItems = loadGiftsFromHash() || loadGiftsFromStorage() || [...defaultGiftList];
+    let currentFilter = 'all';
+    let editingGiftId = null;
+
+    if (loadGiftsFromHash()) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(giftItems));
+      } catch (err) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function persistGifts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(giftItems));
+      } catch (err) {
+        // Ignore storage quota/sandbox errors
+      }
+      try {
+        const hashStr = encodeGiftsToHash(giftItems);
+        if (hashStr && window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', hashStr);
+        }
+      } catch (err) {
+        // Ignore replaceState restrictions
+      }
+    }
+
+    function renderGifts() {
+      const grid = document.getElementById('giftsGrid');
+      const filtered = giftItems.filter(g => {
+        if (currentFilter === 'green') return g.tier === 'green';
+        if (currentFilter === 'red') return g.tier === 'red';
+        if (currentFilter === 'available') return !g.claimed;
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align: center;">No gifts found in this filter. Add one above!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(g => `
+        <article class="gift-item-card ${g.claimed ? 'claimed' : ''}">
+          <div>
+            <div class="tier-header">
+              <span class="pill ${g.tier === 'green' ? 'pill-green' : 'pill-red'}">
+                ${g.tier === 'green' ? '🟢 $25 Max (Green)' : '🔴 $10 Max (Red)'}
+              </span>
+              ${g.claimed ? `<span class="pill pill-gold">✅ Claimed</span>` : ''}
+            </div>
+            <h3 style="margin-bottom: 4px; ${g.claimed ? 'text-decoration: line-through;' : ''}">${escapeHtml(g.name)}</h3>
+            <p class="small muted">Added by: <strong>${escapeHtml(g.author || 'Anonymous')}</strong></p>
+          </div>
+          <div class="gift-actions">
+            <a href="${escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">🛒 View Gift ↗</a>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openEditLinkModal('${escapeHtml(g.id)}')">✏️ Edit Link</button>
+            <button type="button" class="btn ${g.claimed ? 'btn-secondary' : 'btn-gold'} btn-sm" onclick="toggleClaimGift('${escapeHtml(g.id)}')">
+              ${g.claimed ? '↩️ Unclaim' : '✅ Claim Gift'}
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        currentFilter = pill.dataset.filter;
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p === pill));
+        renderGifts();
+      });
+    });
+
+    // Add Gift
+    document.getElementById('addGiftForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('giftNameInput').value.trim();
+      const url = normalizeUrl(document.getElementById('giftUrlInput').value);
+      const tier = document.getElementById('giftTierSelect').value;
+      const author = document.getElementById('giftAuthorInput').value.trim() || 'Anonymous';
+      if (!name || !url) return;
+
+      giftItems.unshift({ id: String(Date.now()), name, url, tier, author, claimed: false });
+      persistGifts();
+      renderGifts();
+      e.target.reset();
+
+      const status = document.getElementById('shareListStatus');
+      status.style.color = 'var(--green-dark)';
+      status.textContent = '✅ Gift added & saved! Click "Copy Shareable List Link" to send updates to others.';
+    });
+
+    // Claim / Unclaim
+    window.toggleClaimGift = function(id) {
+      giftItems = giftItems.map(g => String(g.id) === String(id) ? { ...g, claimed: !g.claimed } : g);
+      persistGifts();
+      renderGifts();
+      const status = document.getElementById('shareListStatus');
+      status.style.color = 'var(--green-dark)';
+      status.textContent = '✅ Claim status updated! Click "Copy Shareable List Link" to share.';
+    };
+
+    // Edit Link Modal
+    const editLinkModal = document.getElementById('editLinkModal');
+    const editLinkInput = document.getElementById('editLinkInput');
+    const editLinkGiftName = document.getElementById('editLinkGiftName');
+
+    window.openEditLinkModal = function(id) {
+      const item = giftItems.find(g => String(g.id) === String(id));
+      if (!item) return;
+      editingGiftId = String(id);
+      editLinkGiftName.textContent = item.name;
+      editLinkInput.value = item.url;
+      editLinkModal.classList.remove('hidden');
+    };
+
+    document.getElementById('cancelEditLinkBtn').addEventListener('click', () => {
+      editLinkModal.classList.add('hidden');
+      editingGiftId = null;
+    });
+
+    document.getElementById('saveEditLinkBtn').addEventListener('click', () => {
+      if (!editingGiftId) return;
+      const url = normalizeUrl(editLinkInput.value);
+      if (!url) return;
+      giftItems = giftItems.map(g => String(g.id) === editingGiftId ? { ...g, url } : g);
+      persistGifts();
+      renderGifts();
+      editLinkModal.classList.add('hidden');
+      editingGiftId = null;
+      const status = document.getElementById('shareListStatus');
+      status.style.color = 'var(--green-dark)';
+      status.textContent = '✅ Link updated! Click "Copy Shareable List Link" to share.';
+    });
+
+    // Copy Shareable List Link
+    document.getElementById('shareListBtn').addEventListener('click', async () => {
+      const status = document.getElementById('shareListStatus');
+      const baseUrl = window.location.href.split('#')[0];
+      const shareUrl = baseUrl + encodeGiftsToHash(giftItems);
+      let copied = false;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          copied = true;
+        } catch (err) {
+          // Fall back to execCommand below
+        }
+      }
+
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = shareUrl;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (err) {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        status.style.color = 'var(--green-dark)';
+        status.textContent = '✅ Shareable list link copied! Paste it into your group chat so everyone sees your updated gifts.';
+      } else {
+        status.style.color = 'var(--red)';
+        status.textContent = '❌ Could not copy automatically. Please copy the page URL from your browser address bar.';
+      }
+    });
+
+    // Host-Only Password Reset
+    const hostResetMsg = document.getElementById('hostResetMsg');
+    const hostResetControls = document.getElementById('hostResetControls');
+    document.getElementById('unlockResetBtn').addEventListener('click', () => {
+      const pw = document.getElementById('hostResetPassword').value.trim().toLowerCase();
+      if (pw === 'santa fanta') {
+        hostResetControls.classList.remove('hidden');
+        hostResetMsg.style.color = 'var(--green-dark)';
+        hostResetMsg.textContent = '🔓 Host controls unlocked.';
+      } else {
+        hostResetControls.classList.add('hidden');
+        hostResetMsg.style.color = 'var(--red)';
+        hostResetMsg.textContent = '❌ Incorrect password.';
+      }
+    });
+    document.getElementById('lockResetBtn').addEventListener('click', () => {
+      hostResetControls.classList.add('hidden');
+      document.getElementById('hostResetPassword').value = '';
+      hostResetMsg.textContent = '';
+    });
+    document.getElementById('resetSamplesBtn').addEventListener('click', () => {
+      giftItems = [...defaultGiftList];
+      persistGifts();
+      renderGifts();
+      hostResetMsg.style.color = 'var(--green-dark)';
+      hostResetMsg.textContent = '↺ Sample gifts restored.';
+    });
+    document.getElementById('clearAllGiftsBtn').addEventListener('click', () => {
+      giftItems = [];
+      persistGifts();
+      renderGifts();
+      hostResetMsg.style.color = 'var(--red)';
+      hostResetMsg.textContent = '🗑️ All gifts cleared.';
+    });
+
+    // =========================================================
+    // 5. HOST CHECKLIST PROGRESS
+    // =========================================================
+    const hostCheckboxes = document.querySelectorAll('.host-cb');
+    const checklistPill = document.getElementById('checklistProgressPill');
+    function updateChecklistProgress() {
+      const checked = Array.from(hostCheckboxes).filter(cb => cb.checked).length;
+      checklistPill.textContent = `${checked} / ${hostCheckboxes.length} Ready`;
+    }
+    hostCheckboxes.forEach(cb => cb.addEventListener('change', updateChecklistProgress));
+
+    // =========================================================
+    // 6. DOWNLOAD SELF-CONTAINED index.html
+    // =========================================================
+    const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
+    if (downloadHtmlBtn) {
+      downloadHtmlBtn.addEventListener('click', () => {
+        try {
+          const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        } catch (err) {
+          console.error('Download failed:', err);
+        }
+      });
+    }
+
+    // Initial Renders
+    document.getElementById('syncModeBanner').textContent = 'ℹ️ Changes save automatically in your browser (survives refresh!). Click "Copy Shareable List Link" to send your updated list to the group chat.';
+    renderDemoStep();
+    renderGifts();
+    updateChecklistProgress();
+  </script>
+</body>
+</html>
